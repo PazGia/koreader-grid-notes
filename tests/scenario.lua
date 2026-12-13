@@ -70,7 +70,8 @@ for i = 1, 81 do
         while game.user[i] ~= game.solution[i] do game:tapCell(i) end
     end
 end
-assert(game.solved, "no marcó resuelto")
+assert(not game.solved and game.message == nil, "avisó solo al completar")
+game:validate(); assert(game.solved, "Validar no marcó resuelto")
 press("Puzzle nuevo"); assert(not game.solved)
 game:onSuspend(); game:onResume(); game:onFlushSettings(); game:onClose(); game:onCloseWidget()
 

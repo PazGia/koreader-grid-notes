@@ -33,6 +33,8 @@ Nunca puede haber cuatro iguales seguidos en una fila, en una columna ni (si est
 
 Cada puzzle tiene una sola solución.
 
+Al completar el tablero no aparece ningún aviso: tocá "Validar" para saber si está bien.
+
 Tocá una casilla para pasar de vacía a X, a O y otra vez a vacía. Las casillas grises ya vienen puestas y no se cambian.]]
 
 local function encode(t) return table.concat(t) end
@@ -260,16 +262,6 @@ function Game:set(i, v)
 end
 
 function Game:afterMove()
-    local empty, wrong = self:counts()
-    if empty == 0 then
-        if wrong == 0 then
-            self:stopClock()
-            self.solved, self.checked = true, nil
-            self.message = nil
-        else
-            self.message = "Completo, pero algo no cierra: Validar."
-        end
-    end
     self:save()
     self:updateTexts()
     self:refresh()
@@ -305,6 +297,11 @@ function Game:validate()
     elseif wrong > 0 then
         self.checked = true
         self.message = wrong == 1 and "Hay 1 casilla mal." or ("Hay " .. wrong .. " casillas mal.")
+    elseif empty == 0 then
+        self:stopClock()
+        self.solved, self.checked = true, nil
+        self.message = nil
+        self:save()
     else
         self.message = "Vas bien, sin errores."
     end
